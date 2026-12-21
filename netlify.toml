@@ -1,0 +1,11 @@
+[build]
+  # Run Yarn through Corepack so the build works even where a global `yarn`
+  # binary isn't on PATH. Corepack uses the version pinned in package.json
+  # ("packageManager": "yarn@4.6.0").
+  command = "corepack yarn install --immutable && corepack yarn run build"
+  publish = ".next"
+
+[build.environment]
+  COREPACK_ENABLE_DOWNLOAD_PROMPT = "0"
+  # Next.js on Netlify needs a real node_modules folder, not Yarn Plug'n'Play.
+  YARN_NODE_LINKER = "node-modules"
